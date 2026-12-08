@@ -1,6 +1,6 @@
 # Why Retail Banking Customers Leave
 
-[Русская версия](README_RU.md) · [**Open the notebook**](bank_customer_churn_analysis_EN.ipynb)
+[Русская версия](README_RU.md) · [**Full analysis in Russian**](bank_customer_churn_analysis_RU.ipynb) · [English notebook overview](bank_customer_churn_analysis_EN.ipynb)
 
 ## Business objective
 
