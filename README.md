@@ -1,6 +1,6 @@
 # Bank customer churn analysis
 
-[Русская версия](README_RU.md) · [Full Russian notebook](bank_customer_churn_analysis_RU.ipynb) · [English overview](bank_customer_churn_analysis_EN.ipynb)
+[Русская версия](README_RU.md) · [Full Russian notebook](bank_customer_churn_analysis_RU.ipynb) · [English notebook](bank_customer_churn_analysis_EN.ipynb)
 
 ## Business problem
 
