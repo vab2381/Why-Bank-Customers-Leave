@@ -1,6 +1,6 @@
-# Bank Customer Churn Analysis
+# Why Retail Banking Customers Leave
 
-[Русская версия](README_RU.md)
+[Русская версия](README_RU.md) · [**Open the notebook**](bank_customer_churn_analysis_EN.ipynb)
 
 ## Business objective
 
@@ -15,6 +15,10 @@ The sample covers **10,000 customers**, of whom about **20%** are labeled as chu
 | Who is represented? | Age, gender, cities, activity, and product count |
 | How do the groups differ? | Churn rates by category and numerical distributions |
 | Which fields need particular care? | Balance missingness and a concentration of credit ratings at the upper bound |
+
+The notebooks include original saved results. Selected outputs that expose individual records or private environment details are omitted.
+
+![Customer churn and feature associations](results.png)
 
 ## Data and evaluation design
 
@@ -35,5 +39,3 @@ Follow-up should consider segment size along with churn rate. A large rate in a 
 ## Project materials
 
 - [Analysis notebook](bank_customer_churn_analysis_EN.ipynb)
-
-Public notebooks contain the calculation code. Summary results are reported above. Saved outputs and attachments are omitted from these copies.
