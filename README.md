@@ -38,4 +38,4 @@ Follow-up should consider segment size along with churn rate. A large rate in a 
 
 ## Project materials
 
-- [Analysis notebook](bank_customer_churn_analysis_EN.ipynb)
+- [English notebook overview](bank_customer_churn_analysis_EN.ipynb)
