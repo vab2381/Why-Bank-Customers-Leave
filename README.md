@@ -1,41 +1,40 @@
-# Why Retail Banking Customers Leave
+# Bank customer churn analysis
 
-[Русская версия](README_RU.md) · [**Full analysis in Russian**](bank_customer_churn_analysis_RU.ipynb) · [English notebook overview](bank_customer_churn_analysis_EN.ipynb)
+[Русская версия](README_RU.md) · [Full Russian notebook](bank_customer_churn_analysis_RU.ipynb) · [English overview](bank_customer_churn_analysis_EN.ipynb)
 
-## Business objective
+## Business problem
 
-The study profiles customer churn and identifies segments with higher observed attrition. It combines two sources and checks that their fields can be aligned and compared. Each observation represents a customer, and the churn label records observed status in the source data.
+Identify customer segments with elevated churn so the retention team can decide where to investigate and test offers.
 
-## Findings
+## Analytical formulation
 
-The sample covers **10,000 customers**, of whom about **20%** are labeled as churned. The notebook compares churn by age, region, balance, loyalty participation, and product count. Approximately **36%** of records lack a balance value. Results based on balance therefore depend on which customers are represented in that slice.
+Exploratory analysis at the customer level. Compare segment-level churn rates and numeric distributions, then use PhiK to assess associations across mixed types. The project does not train a predictive model.
 
-| Question | Analysis |
+## Data and preparation
+
+Two tables link banking products and customer characteristics for 10,000 clients in Yaroslavl, Rybinsk, and Rostov Veliky. The notebook validates keys, types, and duplicates. Around 36% of client balances are missing. Missingness is treated as a separate group, and balance amounts are compared among clients with recorded values.
+
+## Analysis
+
+1. Profiled the customer base by geography, age, activity, and product use.
+2. Compared churn by city, gender, age, loyalty participation, and number of products.
+3. Compared distributions of balance, estimated income, and credit score. Checked the ceiling concentration in credit scores and measured associations with PhiK.
+
+## Results
+
+About 20% of the sample churned.
+
+| Comparison | Churn rate |
 | --- | --- |
-| Who is represented? | Age, gender, cities, activity, and product count |
-| How do the groups differ? | Churn rates by category and numerical distributions |
-| Which fields need particular care? | Balance missingness and a concentration of credit ratings at the upper bound |
+| Rostov Veliky and the other cities | approximately 32–33% vs 16% |
+| One vs two products | 27% vs 8% |
+| No loyalty participation vs participation | 27% vs 14% |
+| Recorded vs missing balance | 24% vs 14% |
 
-The notebooks include original saved results. Selected outputs that expose individual records or private environment details are omitted.
+Observed balance and income amounts separated the groups weakly. Product count and loyalty participation show substantial differences in churn rates in this sample.
 
-![Customer churn and feature associations](results.png)
+![Customer characteristics associated with churn](results.png)
 
-## Data and evaluation design
+## Practical conclusions and reproduction
 
-One table contains customer attributes and the other contains banking records. Before the join, the analysis checks customer keys, field names and types, and exact duplicates. Categories and binary indicators are prepared for analysis. Balance missingness is examined separately across groups. Filling missing balances with zero would combine unknown values with observed zero balances. For bounded features, the analysis considers distribution shape alongside averages.
-
-## Analyses performed
-
-1. **Overall customer profile.** The study compares distributions of product count, credit rating, balance, and demographic features. Discrete variables with few possible values are examined separately from continuous measures.
-2. **Churned and retained customer profiles.** Churn rates are compared by city, age, and product segment. For continuous variables, the study examines overlap and shifts between the groups.
-3. **Feature associations.** PhiK is used with mixed feature types. The resulting associations help prioritize hypotheses, including how product usage relates to the differences between customer profiles.
-
-## Interpretation
-
-Follow-up should consider segment size along with churn rate. A large rate in a small segment may represent fewer departures than a moderate rate in a large segment. Evaluating a retention intervention would require pre-churn attributes, a later observation period, and an independent effect measurement. Source data are excluded.
-
-**Tools.** pandas, Matplotlib, seaborn, and PhiK.
-
-## Project materials
-
-- [English notebook overview](bank_customer_churn_analysis_EN.ipynb)
+Pair each segment rate with its headcount and number of lost customers. Check whether the differences persist in a later period and use a controlled test to estimate the effect of a retention offer. Reuse the notebook with two customer-keyed tables, a consistent churn definition, and comparable product fields. The analysis uses pandas, Matplotlib, seaborn, and PhiK.
